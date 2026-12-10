@@ -5,13 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mavi Gece</title>
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin-top: 80px; background-color: #0f172a; color: #f8fafc; }
-        h1 { color: #38bdf8; }
-        p { color: #cbd5e1; font-size: 18px; }
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-content: center;
+            margin: 0;
+            padding: 24px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            color: #f8fafc;
+            background-color: #090a12;
+            background-image:
+                radial-gradient(ellipse at 50% 110%, rgba(45, 89, 255, .28), transparent 55%),
+                radial-gradient(circle at 15% 15%, rgba(112, 56, 255, .18), transparent 30%),
+                repeating-linear-gradient(rgba(255, 255, 255, .035) 0 1px, transparent 1px 48px),
+                repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 48px),
+                linear-gradient(135deg, #090a12, #111127);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #a9d8ff;
+            text-shadow: 0 0 24px rgba(56, 189, 248, .45);
+        }
+
+        p {
+            margin-top: 18px;
+            color: #cbd5e1;
+            font-size: 18px;
+        }
     </style>
 </head>
 <body>
-    <h1>Merhaba, Burası Mavi Gece!</h1>
-    <p>GitHub üzerinde yayınladığım ilk web sitem.</p>
+    <main>
+        <h1>Merhaba, Burası Mavi Gece!</h1>
+        <p>GitHub üzerinde yayınladığım ilk web sitem.</p>
+    </main>
 </body>
 </html>
