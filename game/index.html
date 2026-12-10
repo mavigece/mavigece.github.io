@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaktik Savaş: 8 Sektör</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="900" height="650"></canvas>
+        <div id="hud" class="hidden">
+            <div class="hud-left">
+                <div class="stat-box">Bölüm: <span id="hud-level">1</span>/8 | Dalga: <span id="hud-wave">1</span>/8</div>
+                <div class="stat-box">Süre: <span id="hud-timer">00:00</span></div>
+                <div class="hp-bar-container"><div id="hud-hp-bar"></div><span id="hud-hp-text">100 / 100</span></div>
+                <div class="skill-bar-container"><div id="hud-skill-bar"></div><span id="hud-skill-text">KALKAN & NOVA (E) HAZIR</span></div>
+            </div>
+            <div class="hud-right">
+                <div class="stat-box coin-text">Coin: <span id="hud-coins">0</span></div>
+                <div class="stat-box">Skor: <span id="hud-score">0</span></div>
+                <button id="btn-shop-hud" class="neon-btn small">MAĞAZA (B)</button>
+            </div>
+        </div>
+        <div id="boss-hud" class="hidden"><div id="boss-name">SEKTÖR MUHAFIZI</div><div class="boss-hp-container"><div id="boss-hp-bar"></div></div></div>
+
+        <div id="start-screen" class="overlay">
+            <h1 class="game-title">GALAKTİK SAVAŞ</h1>
+            <p class="subtitle">8 Sektör • 64 Dalga • 8 Destansı Boss</p>
+            <div class="start-coin-badge">Kayıtlı Coin: <span id="start-coins">0</span></div>
+            <div class="controls-info"><span><b>W A S D / Oklar:</b> Hareket</span><span><b>Boşluk:</b> Ateş</span><span><b>E:</b> Kalkan & Nova</span><span><b>B:</b> Mağaza</span></div>
+            <div class="menu-buttons"><button id="btn-start" class="neon-btn large">OYUNA BAŞLA</button><button id="btn-shop-main" class="neon-btn gold">UZAY HANGARI & MAĞAZA</button><button id="btn-leaderboard-open" class="neon-btn secondary">SKOR TABLOSU</button></div>
+            <button id="btn-reset-save" class="reset-link">İlerlemeyi Sıfırla</button>
+        </div>
+
+        <div id="shop-screen" class="overlay hidden">
+            <div class="shop-header"><h2>UZAY HANGARI & MAĞAZA</h2><div class="coin-display">Mevcut Coin: <span id="shop-coins">0</span></div></div>
+            <div class="shop-tabs"><button class="tab-btn active" data-tab="ships">Uzay Gemileri (8)</button><button class="tab-btn" data-tab="weapons">Silahlar & Sistemler</button></div>
+            <div id="tab-ships" class="shop-content"><div class="shop-grid" id="ships-list"></div></div>
+            <div id="tab-weapons" class="shop-content hidden"><div class="shop-grid" id="weapons-list"></div></div>
+            <button id="btn-shop-close" class="neon-btn">GERİ DÖN</button>
+        </div>
+
+        <div id="leaderboard-screen" class="overlay hidden"><h2>GALAKTİK SKOR TABLOSU</h2><ul id="scoreboard-list"></ul><button id="btn-leaderboard-close" class="neon-btn">GERİ DÖN</button></div>
+
+        <div id="gameover-screen" class="overlay hidden">
+            <h2 id="gameover-title">GÖREV BAŞARISIZ</h2><p class="go-stat">Toplam Skor: <span id="final-score">0</span></p><p class="go-stat">Ulaşılan Bölüm: <span id="final-level">1</span> - Dalga: <span id="final-wave">1</span></p>
+            <div class="save-score-box"><input type="text" id="player-name" placeholder="Pilot Adınız..." maxlength="12"><button id="btn-save-score" class="neon-btn small">SKORU KAYDET</button></div>
+            <div class="menu-buttons"><button id="btn-restart" class="neon-btn">YENİDEN OYNA</button><button id="btn-main-menu" class="neon-btn secondary">ANA EKRANA DÖN</button></div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
