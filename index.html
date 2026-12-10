@@ -7,84 +7,168 @@
     <style>
         * { box-sizing: border-box; }
 
+        :root {
+            --sky-top: #020817;
+            --sky-mid: #091735;
+            --sky-horizon: #173466;
+            --moon-light: #eaf6ff;
+            --text-light: #eff7ff;
+        }
+
         html, body { margin: 0; min-height: 100%; }
 
         body {
             min-height: 100vh;
             overflow: hidden;
-            font-family: Arial, sans-serif;
-            color: #f8fafc;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--text-light);
             background:
-                radial-gradient(circle at 50% 110%, rgba(75, 118, 210, .40), transparent 45%),
-                linear-gradient(to bottom, #07111f 0%, #101d3b 58%, #1a3158 100%);
+                radial-gradient(ellipse at 50% 82%, rgba(83, 137, 205, .28), transparent 32%),
+                radial-gradient(ellipse at 72% 25%, rgba(69, 112, 181, .16), transparent 28%),
+                linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-horizon) 100%);
         }
 
-        body::before {
-            content: "";
+        .stars,
+        .stars::before,
+        .stars::after {
             position: fixed;
             inset: 0;
-            opacity: .8;
+            content: "";
+            pointer-events: none;
+        }
+
+        .stars {
+            opacity: .9;
             background-image:
-                radial-gradient(circle, rgba(255,255,255,.9) 0 1px, transparent 1.5px),
-                radial-gradient(circle, rgba(190,220,255,.8) 0 1px, transparent 1.5px);
-            background-position: 0 0, 47px 31px;
-            background-size: 91px 97px, 137px 149px;
+                radial-gradient(circle, rgba(255,255,255,.95) 0 1px, transparent 1.5px),
+                radial-gradient(circle, rgba(173,211,255,.8) 0 1px, transparent 1.5px);
+            background-size: 117px 103px, 173px 149px;
+            background-position: 12px 17px, 71px 43px;
+            animation: drift 35s linear infinite;
+        }
+
+        .stars::before {
+            opacity: .58;
+            background-image:
+                radial-gradient(circle, white 0 1.2px, transparent 2px),
+                radial-gradient(circle, #b9d7ff 0 1px, transparent 1.8px);
+            background-size: 221px 197px, 263px 229px;
+            background-position: 0 80px, 140px 20px;
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+
+        .stars::after {
+            width: 2px;
+            height: 2px;
+            top: 23%;
+            left: 21%;
+            border-radius: 50%;
+            background: white;
+            box-shadow:
+                19vw 8vh 2px rgba(255,255,255,.8),
+                43vw -3vh 2px rgba(193,221,255,.9),
+                61vw 14vh 1px white,
+                72vw -10vh 2px rgba(255,255,255,.75),
+                4vw 32vh 1px white,
+                33vw 27vh 1px rgba(205,229,255,.9);
+            animation: twinkle 3s ease-in-out infinite alternate-reverse;
         }
 
         .moon {
             position: fixed;
-            width: clamp(150px, 20vw, 260px);
+            z-index: 2;
+            width: clamp(180px, 23vw, 330px);
             aspect-ratio: 1;
-            right: 10%;
-            top: 10%;
+            right: 9%;
+            top: 7%;
             border-radius: 50%;
             background:
-                radial-gradient(circle at 35% 32%, rgba(155,173,190,.34) 0 5%, transparent 6%),
-                radial-gradient(circle at 65% 58%, rgba(155,173,190,.28) 0 8%, transparent 9%),
-                radial-gradient(circle at 32% 68%, rgba(155,173,190,.22) 0 4%, transparent 5%),
-                radial-gradient(circle at 62% 28%, rgba(255,255,255,.65) 0 3%, transparent 4%),
-                linear-gradient(135deg, #fffef2, #d9e8f5);
+                radial-gradient(circle at 32% 30%, rgba(130,150,170,.22) 0 5%, transparent 6%),
+                radial-gradient(circle at 68% 62%, rgba(126,145,165,.20) 0 8%, transparent 9%),
+                radial-gradient(circle at 34% 68%, rgba(145,158,176,.16) 0 5%, transparent 6%),
+                radial-gradient(circle at 64% 28%, rgba(255,255,255,.52) 0 3%, transparent 4%),
+                radial-gradient(circle at 47% 44%, #ffffff 0%, var(--moon-light) 58%, #bccfe4 100%);
             box-shadow:
-                0 0 22px rgba(216, 235, 255, .85),
-                0 0 70px rgba(179, 213, 255, .62),
-                0 0 150px rgba(120, 170, 255, .35);
-            z-index: 1;
+                0 0 20px rgba(234,246,255,.95),
+                0 0 60px rgba(190,218,255,.72),
+                0 0 130px rgba(124,178,255,.42),
+                0 0 220px rgba(62,121,193,.22);
+            animation: moonFloat 8s ease-in-out infinite;
+        }
+
+        .moon::after {
+            content: "";
+            position: absolute;
+            inset: -24%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(195,225,255,.10), transparent 68%);
+            z-index: -1;
+        }
+
+        .haze {
+            position: fixed;
+            z-index: 3;
+            left: -10%;
+            right: -10%;
+            bottom: 18%;
+            height: 24%;
+            filter: blur(18px);
+            opacity: .38;
+            background:
+                radial-gradient(ellipse at 25% 50%, rgba(155,194,231,.42), transparent 35%),
+                radial-gradient(ellipse at 70% 55%, rgba(122,171,218,.38), transparent 38%),
+                linear-gradient(transparent, rgba(144,182,215,.25), transparent);
+            animation: hazeMove 14s ease-in-out infinite alternate;
         }
 
         .mountains {
             position: fixed;
+            z-index: 4;
             left: 0;
             right: 0;
             bottom: 0;
-            height: 38vh;
-            z-index: 2;
+            height: 42vh;
         }
 
-        .mountains::before,
-        .mountains::after {
-            content: "";
+        .mountains-back,
+        .mountains-front {
             position: absolute;
             left: -5%;
             right: -5%;
             bottom: 0;
         }
 
-        .mountains::before {
-            height: 82%;
-            background: #18294a;
-            clip-path: polygon(0 80%, 9% 62%, 17% 74%, 28% 38%, 39% 67%, 50% 48%, 61% 72%, 73% 30%, 84% 68%, 92% 52%, 100% 70%, 100% 100%, 0 100%);
-            filter: drop-shadow(0 -8px 18px rgba(56, 97, 160, .12));
+        .mountains-back {
+            height: 88%;
+            background: linear-gradient(155deg, #1b3558 0%, #10233e 70%, #091627 100%);
+            clip-path: polygon(0 72%, 8% 55%, 17% 68%, 27% 35%, 36% 66%, 47% 44%, 57% 67%, 68% 27%, 78% 62%, 87% 48%, 100% 70%, 100% 100%, 0 100%);
+            filter: drop-shadow(0 -12px 16px rgba(91,145,196,.12));
         }
 
-        .mountains::after {
-            height: 55%;
-            background: #091426;
-            clip-path: polygon(0 64%, 12% 38%, 20% 70%, 32% 44%, 42% 74%, 54% 36%, 66% 68%, 76% 42%, 87% 70%, 100% 48%, 100% 100%, 0 100%);
+        .mountains-front {
+            height: 58%;
+            background:
+                linear-gradient(160deg, transparent 0 64%, rgba(83,121,157,.10) 65% 66%, transparent 67%),
+                linear-gradient(180deg, #0b1a2d, #050c16 85%);
+            clip-path: polygon(0 57%, 10% 34%, 19% 64%, 31% 38%, 43% 73%, 54% 31%, 65% 68%, 77% 42%, 88% 64%, 100% 39%, 100% 100%, 0 100%);
+        }
+
+        .lake {
+            position: fixed;
+            z-index: 3;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 20vh;
+            background:
+                linear-gradient(transparent, rgba(31,67,106,.16)),
+                repeating-linear-gradient(176deg, transparent 0 10px, rgba(160,203,236,.035) 11px, transparent 12px);
+            clip-path: polygon(0 35%, 100% 20%, 100% 100%, 0 100%);
         }
 
         main {
             position: relative;
-            z-index: 5;
+            z-index: 7;
             min-height: 100vh;
             display: grid;
             place-content: center;
@@ -92,29 +176,68 @@
             padding: 24px;
         }
 
+        .glass-card {
+            max-width: 760px;
+            padding: 38px 48px;
+            border: 1px solid rgba(213,232,255,.12);
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(7,18,38,.40), rgba(16,38,72,.18));
+            box-shadow: 0 20px 70px rgba(0,0,0,.22);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+
         h1 {
             margin: 0;
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            letter-spacing: .02em;
-            color: #f8fbff;
-            text-shadow: 0 3px 22px rgba(0, 0, 0, .85);
+            font-size: clamp(3rem, 9vw, 6.8rem);
+            line-height: .94;
+            font-weight: 500;
+            letter-spacing: -.045em;
+            text-shadow: 0 6px 30px rgba(0, 0, 0, .72);
         }
 
         p {
-            margin-top: 18px;
-            color: #d8e7f8;
-            font-size: clamp(16px, 2vw, 19px);
-            text-shadow: 0 2px 12px rgba(0, 0, 0, .9);
+            margin: 20px 0 0;
+            font-family: Arial, sans-serif;
+            color: #cbdaf0;
+            font-size: clamp(15px, 2vw, 20px);
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, .9);
+        }
+
+        @keyframes drift { to { background-position: 129px 120px, 244px 192px; } }
+        @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+        @keyframes moonFloat { 50% { transform: translateY(-8px); } }
+        @keyframes hazeMove { to { transform: translateX(4%) scaleX(1.05); } }
+
+        @media (max-width: 700px) {
+            .moon { right: -5%; top: 9%; opacity: .92; }
+            .glass-card { padding: 28px 20px; }
+            .mountains { height: 34vh; }
+            h1 { font-size: clamp(2.7rem, 15vw, 4.5rem); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .stars, .stars::before, .stars::after, .moon, .haze { animation: none; }
         }
     </style>
 </head>
 <body>
+    <div class="stars" aria-hidden="true"></div>
     <div class="moon" aria-hidden="true"></div>
-    <div class="mountains" aria-hidden="true"></div>
+    <div class="haze" aria-hidden="true"></div>
+    <div class="lake" aria-hidden="true"></div>
+    <div class="mountains" aria-hidden="true">
+        <div class="mountains-back"></div>
+        <div class="mountains-front"></div>
+    </div>
 
     <main>
-        <h1>Merhaba, Burası Mavi Gece!</h1>
-        <p>GitHub üzerinde yayınladığım ilk web sitem.</p>
+        <section class="glass-card">
+            <h1>Merhaba, Burası<br>Mavi Gece</h1>
+            <p>GitHub üzerinde yayınladığım ilk web sitem.</p>
+        </section>
     </main>
 </body>
 </html>
