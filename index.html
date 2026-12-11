@@ -52,6 +52,10 @@
     .divider { display:block; width:42px; height:1px; margin:23px auto 0; background:linear-gradient(90deg,transparent,#c4ddf8,transparent); }
     .game-button { display:inline-block; margin-top:30px; padding:14px 30px; border:1px solid rgba(194,219,248,.55); border-radius:999px; color:#f3f8ff; background:rgba(8,24,49,.55); box-shadow:0 12px 35px rgba(2,8,18,.35),0 0 24px rgba(126,186,255,.12); font:700 12px/1 Arial,sans-serif; letter-spacing:.16em; text-decoration:none; text-transform:uppercase; backdrop-filter:blur(8px); transition:.25s ease; }
     .game-button:hover { transform:translateY(-3px); border-color:#e4efff; background:rgba(22,49,88,.75); box-shadow:0 16px 40px rgba(2,8,18,.45),0 0 34px rgba(126,186,255,.25); }
+    .game-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:30px; }
+    .game-actions .game-button { margin-top:0; }
+    .game-button--combat { border-color:rgba(82,226,255,.75); color:#e8fbff; background:linear-gradient(135deg,rgba(8,69,101,.82),rgba(15,35,69,.82)); box-shadow:0 12px 35px rgba(2,8,18,.4),0 0 28px rgba(44,211,255,.2); }
+    .game-button--combat:hover { border-color:#b8f5ff; background:linear-gradient(135deg,rgba(10,106,145,.9),rgba(20,50,91,.9)); box-shadow:0 16px 40px rgba(2,8,18,.45),0 0 38px rgba(44,211,255,.34); }
     .bottom-note { position:absolute; z-index:6; bottom:25px; left:0; right:0; text-align:center; color:rgba(215,230,247,.62); font:10px Arial,sans-serif; letter-spacing:.27em; text-transform:uppercase; }
     @keyframes twinkle { from{opacity:.3}to{opacity:1} }
     @keyframes starDrift { to{background-position:245px 215px} }
@@ -62,7 +66,7 @@
     @keyframes water { to{background-position-y:36px} }
     @keyframes appear { from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)} }
     @keyframes shooting { 0%,68%,100%{opacity:0;transform:translate(-15vw,-4vh) rotate(28deg)}70%{opacity:.9}77%{opacity:0;transform:translate(58vw,22vh) rotate(28deg)} }
-    @media(max-width:700px) { .moon-wrap{top:11%;right:-4%;width:clamp(170px,43vw,240px)}.aurora{left:-5%;width:110%;height:48%}.clouds{top:34%}.distant-ridge{bottom:20%;height:27%}.ridge{bottom:17%;height:23%}.forest{bottom:17%;height:19%}.lake{height:29%}.intro{margin-top:-9vh}.subtitle{max-width:270px;margin-left:auto;margin-right:auto;line-height:2}.bottom-note{bottom:15px;font-size:9px}.game-button{margin-top:24px;padding:13px 22px} }
+    @media(max-width:700px) { .moon-wrap{top:11%;right:-4%;width:clamp(170px,43vw,240px)}.aurora{left:-5%;width:110%;height:48%}.clouds{top:34%}.distant-ridge{bottom:20%;height:27%}.ridge{bottom:17%;height:23%}.forest{bottom:17%;height:19%}.lake{height:29%}.intro{margin-top:-9vh}.subtitle{max-width:270px;margin-left:auto;margin-right:auto;line-height:2}.bottom-note{bottom:15px;font-size:9px}.game-actions{gap:9px;margin-top:24px}.game-button{padding:13px 18px;font-size:10px} }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
   </style>
 </head>
@@ -81,7 +85,10 @@
     <main>
       <section class="intro" aria-label="Mavi Gece">
         <p class="eyebrow">Sessizliğin en güzel tonu</p><h1>Mavi Gece</h1><p class="subtitle">Ay ışığında küçük bir kaçış</p><span class="divider" aria-hidden="true"></span>
-        <a class="game-button" href="./game/" aria-label="Galaktik Savaşı oyna">Oyuna Başla</a>
+        <div class="game-actions" aria-label="Oyunlar">
+          <a class="game-button game-button--combat" href="./simdi-savas/" aria-label="Şimdi Savaş takım savaşı sayfasına git">Şimdi Savaş</a>
+          <a class="game-button" href="./game/" aria-label="Galaktik Savaşı oyna">Galaktik Savaş</a>
+        </div>
       </section>
     </main>
     <div class="bottom-note" aria-hidden="true">Geceye hoş geldin</div>

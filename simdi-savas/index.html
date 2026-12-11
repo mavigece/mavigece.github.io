@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="Şimdi Savaş: çevrimdışı botlar ve çevrimiçi takım maçları içeren özgün 5'e 5 takım savaşı oyunu.">
+  <title>Şimdi Savaş — Mavi Gece</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Mavi Gece ana sayfa">
+      <span class="brand-mark" aria-hidden="true">MG</span>
+      <span>MAVİ GECE <small>OYUN STÜDYOSU</small></span>
+    </a>
+    <nav aria-label="Ana gezinme">
+      <a href="#modlar">Oyun modları</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a class="nav-home" href="../">Ana sayfa</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> ÖZGÜN TAKIM SAVAŞI · 5'E 5</p>
+        <h1 id="hero-title">Takımını kur.<br><span>Harekete geç.</span></h1>
+        <p class="hero-lede">Hızlı çatışmalar, takım oyunu ve her maçta dolu sunucular. İnsan oyuncu eksikse botlar mücadeleye katılır.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#modlar">OYUNU KEŞFET <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="../">← Mavi Gece</a>
+        </div>
+        <div class="status-line"><span class="status-pill">GELİŞTİRİLİYOR</span><span>PC prototipi · Unreal Engine 5</span></div>
+      </div>
+
+      <div class="arena-card" aria-label="Takım savaşı arenası görseli">
+        <div class="arena-topline"><span>SEKTÖR 07 / ANTRENMAN ALANI</span><span class="signal"><i></i> SIMÜLASYON</span></div>
+        <div class="arena">
+          <div class="arena-grid"></div>
+          <div class="base base-blue"><b>ALFA</b><span></span><span></span><span></span></div>
+          <div class="base base-red"><b>BRAVO</b><span></span><span></span><span></span></div>
+          <div class="cover cover-one"></div><div class="cover cover-two"></div>
+          <div class="cover cover-three"></div><div class="cover cover-four"></div>
+          <div class="center-mark"><span>VS</span></div>
+          <div class="arena-label label-a">A</div><div class="arena-label label-b">B</div>
+        </div>
+        <div class="arena-footer"><span><i class="team-blue"></i> ALFA TAKIMI</span><span>00:00 <b>·</b> ISINMA</span><span><i class="team-red"></i> BRAVO TAKIMI</span></div>
+      </div>
+      <div class="hero-index" aria-hidden="true">MG / 001</div>
+    </section>
+
+    <section class="quick-facts" aria-label="Oyun bilgileri">
+      <div><strong>5 <small>V</small> 5</strong><span>TAKIM MAÇI</span></div>
+      <div><strong>BOT<span class="accent">+</span></strong><span>BOŞ YERLER DOLAR</span></div>
+      <div><strong>02</strong><span>ÇEVRİMİÇİ + ÇEVRİMDIŞI</span></div>
+      <div><strong>TD<span class="accent">M</span></strong><span>TAKIM ÖLÜM MAÇI</span></div>
+    </section>
+
+    <section class="modes section-wrap" id="modlar">
+      <div class="section-heading">
+        <p class="eyebrow">NASIL OYNANIR</p>
+        <h2>İstediğin şekilde<br>mücadele et.</h2>
+      </div>
+      <div class="mode-grid">
+        <article class="mode-card">
+          <div class="mode-icon icon-solo" aria-hidden="true">01</div>
+          <p class="card-kicker">TEK BAŞINA VEYA ARKADAŞLARINLA</p>
+          <h3>Çevrimdışı</h3>
+          <p>Antrenman alanına gir, botlara karşı oyna ve temel mekanikleri öğren. Boş takım yerleri otomatik tamamlanır.</p>
+          <span class="mode-tag">BOTLAR HER ZAMAN HAZIR</span>
+        </article>
+        <article class="mode-card mode-card-online">
+          <div class="mode-icon icon-online" aria-hidden="true"><span></span></div>
+          <p class="card-kicker">TAKIMINI TOPLA</p>
+          <h3>Çevrimiçi</h3>
+          <p>Arkadaşlarınla aynı maça katıl. İnsan oyuncu ayrılırsa takımın eksik kalmaz; bot maça devam eder.</p>
+          <span class="mode-tag">5'E 5 · SUNUCU ODAKLI</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="pc-controls section-wrap" aria-labelledby="pc-title">
+      <div>
+        <p class="eyebrow">MASAÜSTÜ / DİZÜSTÜ</p>
+        <h2 id="pc-title">PC için tasarlandı.</h2>
+        <p class="section-lede">Hedef platform Windows PC. Oynanış klavye ve fare için hazırlanıyor; arayüz de masaüstü ve mobil ekranlara uyumlu.</p>
+      </div>
+      <div class="key-guide" aria-label="Planlanan PC kontrolleri">
+        <div><span class="key-cluster"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>HAREKET</span></div>
+        <div><span class="mouse-icon" aria-hidden="true"><i></i></span><span>NİŞAN AL</span></div>
+        <div><kbd class="key-wide">SOL TIK</kbd><span>ATEŞ ET</span></div>
+        <div><kbd class="key-wide">SPACE</kbd><span>ZIPLA</span></div>
+      </div>
+    </section>
+
+    <section class="features section-wrap" id="ozellikler">
+      <div class="section-heading">
+        <p class="eyebrow">İLK HEDEF</p>
+        <h2>Önce takım savaşı.</h2>
+        <p class="section-lede">İlk sürüm, hızlı yeniden doğma ve takım skoruna odaklanır. Bomba kurma modu daha sonraki güncellemelerde değerlendirilecek.</p>
+      </div>
+      <div class="feature-list">
+        <article><span>01</span><div><h3>Takım ölümü</h3><p>Skor hedefine veya maç süresine ulaşana kadar takımın için mücadele et.</p></div></article>
+        <article><span>02</span><div><h3>Eksik oyuncu yok</h3><p>Botlar boş slotları doldurur; gerçek oyuncular katıldığında yerlerini devreder.</p></div></article>
+        <article><span>03</span><div><h3>Adil yeniden doğma</h3><p>Takımına göre seçilen başlangıç noktalarında maça geri dön.</p></div></article>
+      </div>
+    </section>
+
+    <section class="launch-panel">
+      <div class="launch-orbit" aria-hidden="true"></div>
+      <p class="eyebrow">HAZIRLIK AŞAMASINDA</p>
+      <h2>Bir sonraki raund<br><span>yakında başlıyor.</span></h2>
+      <p>Windows PC için oynanabilir sürüm geliştiriliyor. Bu sayfa oyunu tanıtır; şu an indirilebilir bir oyun dosyası yok ve bu web sayfasından maç başlatılamaz.</p>
+      <a class="button button-quiet" href="../game/">Galaktik Savaş'ı oyna <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">MG</span><span>MAVİ GECE</span></a>
+    <span>Özgün bir takım savaşı oyunu · <a href="../">Ana sayfaya dön</a></span>
+  </footer>
+</body>
+</html>
