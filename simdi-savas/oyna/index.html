@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="Şimdi Savaş çevrimdışı takım savaşı demosu. Klavye ve fareyle botlara karşı oyna.">
+  <title>Şimdi Savaş — Tarayıcı Demosu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="Şimdi Savaş sayfasına dön"><span class="brand-mark">MG</span><span>ŞİMDİ SAVAŞ <small>ÇEVRİMDIŞI DEMO</small></span></a>
+      <div class="top-status"><span class="live-dot"></span> BOT ANTRENMANI <span class="divider">/</span> 5V5</div>
+      <a class="back-link" href="../">ÇIKIŞ <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="game-frame" aria-label="Oyun alanı">
+      <canvas id="game" aria-label="Takım savaşı. WASD ile hareket et, fareyle nişan al ve sol tıkla ateş et."></canvas>
+      <div class="hud">
+        <div class="team-score blue-score"><span>ALFA</span><strong id="blueScore">0</strong></div>
+        <div class="match-clock"><span>TAKIM ÖLÜM MAÇI</span><strong id="clock">03:00</strong></div>
+        <div class="team-score red-score"><span>BRAVO</span><strong id="redScore">0</strong></div>
+        <div class="health-panel"><span>CAN</span><strong id="health">100</strong><div class="health-track"><i id="healthBar"></i></div></div>
+        <div class="ammo-panel"><span>ŞARJÖR</span><strong id="ammo">30 <small>/ ∞</small></strong></div>
+        <div class="help-hint" id="hint">WASD HAREKET <b>·</b> FARE NİŞAN <b>·</b> SOL TIK ATEŞ <b>·</b> R DOLDUR <b>·</b> ESC DURAKLAT</div>
+      </div>
+
+      <div class="overlay" id="overlay">
+        <div class="menu-card">
+          <div class="menu-eyebrow"><span class="live-dot"></span><span id="menuStatus">ÇEVRİMDIŞI BOT MAÇI</span></div>
+          <h1 id="menuTitle">ŞİMDİ<br><em>SAVAŞ.</em></h1>
+          <p id="menuText">Birinci şahıs bakışlı tarayıcı demosunda 5'e 5 takım ölüm maçına gir. Eksik oyuncuları botlar tamamlar.</p>
+          <div class="menu-controls">
+            <span><kbd>W A S D</kbd> HAREKET</span>
+            <span><kbd>FARE</kbd> NİŞAN</span>
+            <span><kbd>SOL TIK</kbd> ATEŞ</span>
+            <span><kbd>R</kbd> DOLDUR</span>
+          </div>
+          <button id="startButton" class="start-button">MAÇA KATIL <span aria-hidden="true">→</span></button>
+          <small class="fine-print" id="finePrint">Bu sürüm çevrimdışı oynanır. Çevrimiçi maç modu henüz etkin değil.</small>
+        </div>
+      </div>
+      <div class="hit-flash" id="hitFlash"></div>
+    </section>
+
+    <footer class="game-footer">
+      <span>ŞİMDİ SAVAŞ <i>·</i> ERKEN TARAYICI DEMOSU</span>
+      <span>WASD / FARE <i>·</i> PC İÇİN</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
