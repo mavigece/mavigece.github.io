@@ -23,6 +23,7 @@
         <div class="team-score blue-score"><span>ALFA</span><strong id="blueScore">0</strong></div>
         <div class="match-clock"><span>TAKIM ÖLÜM MAÇI</span><strong id="clock">03:00</strong></div>
         <div class="team-score red-score"><span>BRAVO</span><strong id="redScore">0</strong></div>
+        <div class="kill-feed" id="killFeed" aria-live="polite"></div>
         <div class="health-panel"><span>CAN</span><strong id="health">100</strong><div class="health-track"><i id="healthBar"></i></div></div>
         <div class="ammo-panel"><span>ŞARJÖR</span><strong id="ammo">30 <small>/ ∞</small></strong></div>
         <div class="help-hint" id="hint">WASD HAREKET <b>·</b> FARE NİŞAN <b>·</b> SOL TIK ATEŞ <b>·</b> R DOLDUR <b>·</b> ESC DURAKLAT</div>
@@ -39,8 +40,30 @@
             <span><kbd>SOL TIK</kbd> ATEŞ</span>
             <span><kbd>R</kbd> DOLDUR</span>
           </div>
-          <button id="startButton" class="start-button">MAÇA KATIL <span aria-hidden="true">→</span></button>
-          <small class="fine-print" id="finePrint">Bu sürüm çevrimdışı oynanır. Çevrimiçi maç modu henüz etkin değil.</small>
+          <div class="mode-actions">
+            <button id="startButton" class="start-button">BOT MAÇINA GİR <span aria-hidden="true">→</span></button>
+            <button id="openOnlineButton" class="start-button online-button" type="button">ÇEVRİMİÇİ ODA <span aria-hidden="true">↗</span></button>
+          </div>
+          <small class="fine-print" id="finePrint">Botlar çevrimdışı 5'e 5 maçı; çevrimiçi odalar WebRTC peer-to-peer kullanır.</small>
+        </div>
+      </div>
+      <div class="overlay online-overlay hidden" id="onlineOverlay">
+        <div class="menu-card online-card">
+          <div class="menu-eyebrow"><span class="live-dot"></span> PEER-TO-PEER ÇEVRİMİÇİ ODA</div>
+          <h1 id="onlineTitle">ODA<br><em>KUR.</em></h1>
+          <p>Odayı oluştur veya başka birinin oluşturduğu teklifi yapıştırarak katıl.</p>
+          <div class="online-actions">
+            <button id="hostButton" class="online-action active" type="button">ODA OLUŞTUR</button>
+            <button id="joinButton" class="online-action" type="button">ODAYA KATIL</button>
+          </div>
+          <label id="signalLabel" for="signalText">Bağlantı teklifi</label>
+          <textarea id="signalText" rows="5" spellcheck="false" placeholder="Oyun bağlantı kodu buraya gelecek veya yapıştırılacak"></textarea>
+          <div class="online-status" id="onlineStatus">Hazır</div>
+          <div class="online-actions">
+            <button id="copySignalButton" class="online-action" type="button">KODU KOPYALA</button>
+            <button id="sendSignalButton" class="online-action primary" type="button">TEKLİFİ OLUŞTUR</button>
+          </div>
+          <button id="closeOnlineButton" class="back-button" type="button">← BOT MENÜSÜNE DÖN</button>
         </div>
       </div>
       <div class="hit-flash" id="hitFlash"></div>
